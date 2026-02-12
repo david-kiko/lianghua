@@ -15,6 +15,7 @@
 
 import akshare as ak
 import json
+import os
 from datetime import datetime
 from typing import Dict, Tuple
 
@@ -240,6 +241,11 @@ class DualGridStrategy:
             result: 配置结果字典
             output_path: 输出文件路径
         """
+        # 确保目录存在
+        output_dir = os.path.dirname(output_path)
+        if output_dir and not os.path.exists(output_dir):
+            os.makedirs(output_dir)
+
         with open(output_path, 'w', encoding='utf-8') as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
         print(f"\n配置方案已保存到: {output_path}")
@@ -252,6 +258,9 @@ def main():
 
     # 初始化策略
     strategy = DualGridStrategy()
+
+    # 结果输出目录
+    output_dir = "results"
 
     # 获取用户输入
     while True:
@@ -271,12 +280,10 @@ def main():
         # 打印报告
         strategy.print_report(result)
 
-        # 询问是否保存
-        save_option = input("\n是否保存配置方案到文件? (y/n): ").strip().lower()
-        if save_option == 'y':
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            output_path = f"投资配置方案_{timestamp}.json"
-            strategy.save_report(result, output_path)
+        # 自动保存到results目录，以日期命名
+        date_str = datetime.now().strftime("%Y-%m-%d")
+        output_path = os.path.join(output_dir, f"{date_str}.json")
+        strategy.save_report(result, output_path)
 
     except Exception as e:
         print(f"\n错误: {e}")
