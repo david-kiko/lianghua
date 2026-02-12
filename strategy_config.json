@@ -1,0 +1,24 @@
+{
+  "hs300_etf_code": "510300",
+  "hs300_etf_name": "华泰柏瑞沪深300 ETF",
+  "bond_etf_code": "511010",
+  "bond_etf_name": "国泰上证5年期国债ETF",
+  "total_units": 10,
+  "unit_change": 0.5,
+  "risk_premium_center": 0.0,
+  "bond_multiplier": 1.5,
+  "max_stock_ratio": 1.0,
+  "min_stock_ratio": 0.0,
+  "_comment": {
+    "hs300_etf_code": "沪深300 ETF代码",
+    "hs300_etf_name": "沪深300 ETF名称",
+    "bond_etf_code": "国债ETF代码",
+    "bond_etf_name": "国债ETF名称",
+    "total_units": "总份数",
+    "unit_change": "每份对应的风险溢价变化(百分点)",
+    "risk_premium_center": "风险溢价中枢",
+    "bond_multiplier": "国债收益率乘数",
+    "max_stock_ratio": "最大股票仓位比例",
+    "min_stock_ratio": "最小股票仓位比例"
+  }
+}

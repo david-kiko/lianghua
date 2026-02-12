@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell:*)",
+      "Bash(python:*)",
+      "Write",
+      "WebFetch",
+      "Bash(pip:*)",
+      "Bash(pip install:*)",
+      "Bash(iconv:*)"
+    ]
+  },
+  "hasCompletedOnboarding": true
+}
